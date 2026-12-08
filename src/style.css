@@ -124,6 +124,19 @@ h2 { font-size: clamp(2.75rem, 5vw, 4.5rem); letter-spacing: -.025em; line-heigh
 .translation-project { margin-top: 1.5rem; }
 .project-card--translation { gap: .5rem; padding-block: 1rem; }
 .project-card h3 { font-family: 'Fjalla One', system-ui, sans-serif; font-weight: 400; font-size: clamp(1.2rem, 2.4vw, 1.85rem); line-height: 1.15; }
+.project-gallery { align-self: stretch; min-width: 0; }
+.project-gallery figure { margin: 0; }
+.project-gallery figure a { display: block; border-radius: .65rem; }
+.project-gallery img { display: block; width: 100%; object-fit: contain; background: #101010; border: 1px solid var(--line); border-radius: .65rem; }
+.project-cover { aspect-ratio: 16 / 10; }
+.project-gallery figcaption, .project-thumbnails span { color: var(--muted); font-size: .75rem; }
+.project-gallery figcaption { margin-top: .4rem; }
+.project-gallery details { margin-top: .6rem; }
+.project-gallery summary { width: fit-content; cursor: pointer; font-size: .82rem; font-weight: 600; }
+.project-gallery summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.project-thumbnails { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: .65rem; }
+.project-thumbnails img { aspect-ratio: 16 / 10; }
+.project-thumbnails span { display: block; margin-top: .3rem; }
 .project-description { color: var(--muted); line-height: 1.65; }
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: auto; }
 .tags li { border: 1px solid #ffffff2b; border-radius: 99px; padding: .2rem .55rem; font-size: .75rem; }
