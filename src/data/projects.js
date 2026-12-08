@@ -1,3 +1,9 @@
+import studyDashboard from '../assets/studyblocks-painel.webp'
+import studyCompact from '../assets/studyblocks-compacto.webp'
+import studyWidget from '../assets/studyblocks-widget.webp'
+import adoptionCatalog from '../assets/adota-catalogo.png'
+import adoptionLogin from '../assets/adota-login.png'
+
 export const github = 'https://github.com/pablopellizzari'
 
 export const featuredProjects = [
@@ -8,6 +14,11 @@ export const featuredProjects = [
     tags: ['React', 'Electron', 'SQLite'],
     repository: 'studyblocks-projeto-integrador',
     theme: 'study',
+    screenshots: [
+      { src: studyDashboard, alt: 'Painel do Studyblocks com temporizador, matérias e planejamento do dia', caption: 'Painel de estudos' },
+      { src: studyCompact, alt: 'Temporizador de foco e controles da sessão no modo compacto', caption: 'Modo compacto' },
+      { src: studyWidget, alt: 'Mascote Lia com o temporizador de foco no widget da área de trabalho', caption: 'Widget de foco' },
+    ],
   },
   {
     title: 'Adota+',
@@ -16,6 +27,10 @@ export const featuredProjects = [
     tags: ['Adoção animal', 'Gestão de ONGs'],
     repository: 'AdotaMais',
     theme: 'adoption',
+    screenshots: [
+      { src: adoptionCatalog, alt: 'Catálogo do Adota+ com busca, filtros e cartões de animais de exemplo', caption: 'Catálogo com dados de demonstração' },
+      { src: adoptionLogin, alt: 'Tela de login do Adota+ com acesso para usuários e ONGs', caption: 'Tela de login' },
+    ],
   },
   {
     title: 'Projeto de traduções',
