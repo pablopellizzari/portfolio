@@ -1,12 +1,43 @@
 import { featuredProjects, github, repositories } from '../data/projects.js'
 
+function ProjectGallery({ screenshots }) {
+  const [cover, ...otherScreenshots] = screenshots
+
+  return (
+    <div className="project-gallery">
+      <figure>
+        <a href={cover.src} target="_blank" rel="noopener noreferrer" aria-label={`Ampliar ${cover.caption}`}>
+          <img className="project-cover" src={cover.src} alt={cover.alt} loading="lazy" decoding="async" />
+        </a>
+        <figcaption>{cover.caption}</figcaption>
+      </figure>
+      {otherScreenshots.length > 0 && (
+        <details>
+          <summary>Mais capturas</summary>
+          <ul className="project-thumbnails">
+            {otherScreenshots.map(({ src, alt, caption }) => (
+              <li key={src}>
+                <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`Ampliar ${caption}`}>
+                  <img src={src} alt={alt} loading="lazy" decoding="async" />
+                  <span>{caption}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </div>
+  )
+}
+
 function ProjectCard({ project }) {
-  const { title, category, description, tags, repository, demo, theme } = project
+  const { title, category, description, tags, repository, demo, theme, screenshots } = project
 
   return (
     <article className={`project-card project-card--${theme}`}>
       <p className="eyebrow">{category}</p>
       <h3>{title}</h3>
+      {screenshots && <ProjectGallery screenshots={screenshots} />}
       {description && <p className="project-description">{description}</p>}
       {tags && (
         <ul className="tags" aria-label="Tecnologias e temas">
